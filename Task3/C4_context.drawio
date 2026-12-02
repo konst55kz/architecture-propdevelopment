@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="C4 Context — Умный дом" id="ctx">
+    <mxGraphModel dx="2200" dy="1596" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="owner" parent="1" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;fontColor=#ffffff;fillColor=#08427B;strokeColor=#073B6F;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Собственник&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Управляет доступом в дом и на парковку через мобильное приложение: регистрирует лица и номера авто, отвечает на вызовы домофона, открывает дверь и шлагбаум&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="220" x="500" as="geometry" />
+        </mxCell>
+        <mxCell id="resident" parent="1" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;fontColor=#ffffff;fillColor=#08427B;strokeColor=#073B6F;strokeColor=#E6550D;strokeWidth=3;dashed=1;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Жилец&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Член семьи или арендатор, которого собственник добавил в список допуска. Проходит в подъезд по лицу, въезжает по номеру авто&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="220" x="1330" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" parent="1" style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;fontColor=#ffffff;fillColor=#999999;strokeColor=#8C8C8C;strokeColor=#E6550D;strokeWidth=3;dashed=1;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Посетитель&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Person]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Гость, курьер или водитель без доступа. Звонит в домофон или ожидает у шлагбаума&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="220" x="1330" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="pd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fillColor=#1061B0;strokeColor=#0D5091;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;PropDevelopment: сервисы для собственников&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Мобильное приложение, сервис услуг ЖКУ (tenant-core-app), CRM собственников, аутентификация (Keycloak). Хранит права доступа жильцов к объектам и проксирует сервисы «Умного дома»&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="360" x="430" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="partner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fillColor=#8C8496;strokeColor=#736782;strokeColor=#E6550D;strokeWidth=3;dashed=1;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Платформа «Умный дом» партнёра&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System, внешняя]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Сервисы интеллектуального домофона и шлагбаума: видеовызовы, распознавание лиц и госномеров, управление устройствами, журнал проходов&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="360" x="1180" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="devices" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fillColor=#8C8496;strokeColor=#736782;strokeColor=#E6550D;strokeWidth=3;dashed=1;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Оборудование ЖК&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Устройства, внешние]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Видеодомофоны с камерами в подъездах, шлагбаумы с камерами распознавания номеров на въезде&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="360" x="620" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="push" parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fontColor=#ffffff;align=center;arcSize=10;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];fillColor=#8C8496;strokeColor=#736782;" value="&lt;font style=&#39;font-size:16px&#39;&gt;&lt;b&gt;Сервисы push-уведомлений&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Software System, внешняя]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&#39;font-size:11px&#39;&gt;Apple Push Notification Service, Firebase Cloud Messaging. Доставляют на телефон входящий вызов домофона и события доступа&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="330" x="-60" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="owner" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;" target="pd" value="&lt;div style=&#39;text-align:left&#39;&gt;Управляет списками допуска (лица, номера авто),&lt;br&gt;принимает вызовы, открывает дверь и шлагбаум,&lt;br&gt;смотрит журнал проходов&lt;/div&gt;&lt;div&gt;&lt;i&gt;[HTTPS/REST, WebSocket, WebRTC]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="pd" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" target="partner" value="&lt;div style=&#39;text-align:left&#39;&gt;Передаёт списки допуска и команды открытия;&lt;br&gt;получает события вызовов, видеопоток, журнал&lt;/div&gt;&lt;div&gt;&lt;i&gt;[HTTPS/REST, mTLS, OAuth2]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="partner" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" target="pd" value="&lt;div style=&#39;text-align:left&#39;&gt;Уведомляет о вызовах и проходах&lt;/div&gt;&lt;div&gt;&lt;i&gt;[Webhook, HTTPS]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="partner" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="devices" value="&lt;div style=&#39;text-align:left&#39;&gt;Управляет устройствами, загружает&lt;br&gt;шаблоны лиц и номера, получает видео&lt;/div&gt;&lt;div&gt;&lt;i&gt;[Защищённый канал, VPN/TLS]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="resident" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;exitX=0;exitY=0.5;entryX=1;entryY=0.25;" target="devices" value="&lt;div style=&#39;text-align:left&#39;&gt;Проходит по лицу,&lt;br&gt;въезжает по номеру авто&lt;/div&gt;&lt;div&gt;&lt;i&gt;[Камера]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="675" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="guest" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;strokeColor=#E6550D;exitX=0;exitY=0.5;entryX=0.75;entryY=1;" target="devices" value="&lt;div style=&#39;text-align:left&#39;&gt;Звонит в домофон,&lt;br&gt;ожидает у шлагбаума&lt;/div&gt;&lt;div&gt;&lt;i&gt;[Вызов]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="945" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pd" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="push" value="&lt;div style=&#39;text-align:left&#39;&gt;Отправляет входящий вызов&lt;br&gt;и события доступа&lt;/div&gt;&lt;div&gt;&lt;i&gt;[HTTPS]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="push" style="edgeStyle=none;rounded=0;html=1;jettySize=auto;orthogonalLoop=1;strokeColor=#828282;strokeWidth=2;fontColor=#404040;fontSize=11;endArrow=blockThin;endFill=1;endSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="owner" value="&lt;div style=&#39;text-align:left&#39;&gt;Доставляет уведомление&lt;br&gt;на телефон&lt;/div&gt;&lt;div&gt;&lt;i&gt;[APNs, FCM]&lt;/i&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="105" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;strokeColor=none;fillColor=none;" value="&lt;b style=&#39;font-size:22px&#39;&gt;C4: диаграмма контекста — сервисы «Умного дома»&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:13px&#39;&gt;Интеллектуальный домофон и интеллектуальный шлагбаум для собственников и жильцов PropDevelopment&lt;/span&gt;" vertex="1">
+          <mxGeometry height="70" width="900" x="-60" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" parent="1" style="text;html=1;align=left;fontSize=13;strokeColor=none;fillColor=none;" value="&lt;b&gt;Легенда&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="-60" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;fillColor=#1061B0;strokeColor=#0D5091;" value="Система PropDevelopment" vertex="1">
+          <mxGeometry height="40" width="180" x="-60" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;fillColor=#8C8496;strokeColor=#736782;" value="Внешняя система" vertex="1">
+          <mxGeometry height="40" width="150" x="130" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#E6550D;strokeWidth=3;dashed=1;" value="Новый элемент / связь" vertex="1">
+          <mxGeometry height="40" width="180" x="290" y="875" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
