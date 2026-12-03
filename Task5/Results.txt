@@ -1,0 +1,133 @@
+C:\Projects\practicum.yandex\architecture-propdevelopment> minikube start
+😄  minikube v1.39.0 on Microsoft Windows 11 Pro 26H2
+✨  Using the docker driver based on existing profile
+👍  Starting "minikube" primary control-plane node in "minikube" cluster
+🚜  Pulling base image v0.0.51 ...
+🔄  Restarting existing docker container for "minikube" ... 
+📦  Preparing Kubernetes v1.37.0 on containerd 2.3.4 ...
+    ▪ apiserver.authorization-mode=Node,RBAC
+🔎  Verifying Kubernetes components...
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+💡  After the addon is enabled, please run "minikube tunnel" and your ingress resources would be available at "127.0.0.1"
+    ▪ Using image registry.k8s.io/ingress-nginx/controller:v1.15.1
+    ▪ Using image registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9
+    ▪ Using image registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.6.9
+🔎  Verifying ingress addon...
+🌟  Enabled addons: storage-provisioner, default-storageclass, ingress
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl run front-end-app --image=nginx --labels role=front-end --expose --port 80
+service/front-end-app created
+pod/front-end-app created
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl run back-end-api-app --image=nginx --labels role=back-end-api --expose --port 80
+service/back-end-api-app created
+pod/back-end-api-app created
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl run admin-front-end-app --image=nginx --labels role=admin-front-end --expose --port 80
+service/admin-front-end-app created
+pod/admin-front-end-app created
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl run admin-back-end-api-app --image=nginx --labels role=admin-back-end-api --expose --port 80
+service/admin-back-end-api-app created
+pod/admin-back-end-api-app created
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl get pods --show-labels
+NAME                     READY   STATUS    RESTARTS   AGE   LABELS
+admin-back-end-api-app   1/1     Running   0          22s   role=admin-back-end-api
+admin-front-end-app      1/1     Running   0          41s   role=admin-front-end
+back-end-api-app         1/1     Running   0          58s   role=back-end-api
+front-end-app            1/1     Running   0          81s   role=front-end
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> kubectl apply -f non-admin-api-allow.yaml
+error: the path "non-admin-api-allow.yaml" does not exist
+PS C:\Projects\practicum.yandex\architecture-propdevelopment> cd task5
+PS C:\Projects\practicum.yandex\architecture-propdevelopment\task5> kubectl apply -f non-admin-api-allow.yaml
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/back-end-api-allow-from-front-end created
+networkpolicy.networking.k8s.io/front-end-allow-from-back-end-api created
+networkpolicy.networking.k8s.io/admin-back-end-api-allow-from-admin-front-end created
+networkpolicy.networking.k8s.io/admin-front-end-allow-from-admin-back-end-api created
+PS C:\Projects\practicum.yandex\architecture-propdevelopment\task5> kubectl get networkpolicy
+NAME                                            POD-SELECTOR              AGE
+admin-back-end-api-allow-from-admin-front-end   role=admin-back-end-api   25s
+admin-front-end-allow-from-admin-back-end-api   role=admin-front-end      25s
+back-end-api-allow-from-front-end               role=back-end-api         25s
+default-deny-ingress                            <none>                    25s
+front-end-allow-from-back-end-api               role=front-end            25s
+PS C:\Projects\practicum.yandex\architecture-propdevelopment\task5> kubectl run test-1 --rm -i -t --image=alpine --labels role=front-end -- sh
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+/ # wget -qO- --timeout=2 http://back-end-api-app
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+/ # wget -qO- --timeout=2 http://admin-back-end-api-app
+wget: download timed out
+/ # exit
+Session ended, resume using 'kubectl attach test-1 -c test-1 -n default -i -t' command
+pod "test-1" deleted from default namespace
+PS C:\Projects\practicum.yandex\architecture-propdevelopment\task5> kubectl run test-2 --rm -i -t --image=alpine --labels role=admin-front-end -- sh
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+/ # wget -qO- --timeout=2 http://admin-back-end-api-app
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+/ # wget -qO- --timeout=2 http://back-end-api-app
+wget: download timed out
+/ # exit
+Session ended, resume using 'kubectl attach test-2 -c test-2 -n default -i -t' command
+pod "test-2" deleted from default namespace
+PS C:\Projects\practicum.yandex\architecture-propdevelopment\task5> kubectl run test-3 --rm -i -t --image=alpine -- sh
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+/ # wget -qO- --timeout=2 http://back-end-api-app
+wget: download timed out
+/ # wget -qO- --timeout=2 http://admin-back-end-api-app
+wget: download timed out
+/ # exit
+Session ended, resume using 'kubectl attach test-3 -c test-3 -n default -i -t' command
+pod "test-3" deleted from default namespace
