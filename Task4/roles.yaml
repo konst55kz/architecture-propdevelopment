@@ -1,0 +1,191 @@
+# Роли PropDevelopment
+# ClusterRole используется либо на весь кластер (ClusterRoleBinding),
+# либо как шаблон для конкретного namespace (RoleBinding)
+
+---
+# 1. Только просмотр ресурсов кластера, без секретов
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-viewer
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, endpoints, configmaps, persistentvolumeclaims,
+                events, namespaces, nodes, persistentvolumes, resourcequotas, limitranges,
+                serviceaccounts, replicationcontrollers]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets, daemonsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, networkpolicies]
+    verbs: [get, list, watch]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [get, list, watch]
+
+---
+# 2. Настройка кластера (платформенная команда), без секретов и без RBAC
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-cluster-operator
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  # чтение — ресурсы перечислены явно: wildcard "*" открыл бы и secrets
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, endpoints, configmaps, persistentvolumeclaims,
+                events, namespaces, nodes, persistentvolumes, resourcequotas, limitranges,
+                serviceaccounts]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets, daemonsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, ingressclasses, networkpolicies]
+    verbs: [get, list, watch]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [get, list, watch]
+  # изменение
+  - apiGroups: [""]
+    resources: [namespaces, resourcequotas, limitranges, persistentvolumes, configmaps,
+                services, serviceaccounts, persistentvolumeclaims]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list, watch, update, patch]          # cordon / drain / метки
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets, daemonsets, replicasets]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [apps]
+    resources: [deployments/scale, statefulsets/scale]
+    verbs: [update, patch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, ingressclasses, networkpolicies]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [create, update, patch, delete]
+
+---
+# 3. Привилегированная роль ИБ: секреты, RBAC, аудит
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-security-admin
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [roles, rolebindings, clusterroles, clusterrolebindings]
+    verbs: [get, list, watch, create, update, patch, delete, bind, escalate]
+  - apiGroups: [certificates.k8s.io]
+    resources: [certificatesigningrequests]
+    verbs: [get, list, watch, create, delete]
+  - apiGroups: [certificates.k8s.io]
+    resources: [certificatesigningrequests/approval]
+    verbs: [update]
+  - apiGroups: [certificates.k8s.io]
+    resources: [signers]
+    resourceNames: [kubernetes.io/kube-apiserver-client]
+    verbs: [approve]
+  - apiGroups: [""]
+    resources: [pods, pods/log, serviceaccounts, namespaces, events, configmaps, nodes]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    verbs: [get, list, watch, create, update, patch, delete]
+
+---
+# 4. Разработчик в своём домене: деплой и отладка, без секретов и без exec
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-ns-developer
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, endpoints, configmaps, persistentvolumeclaims, events]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [configmaps, services]
+    verbs: [create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [delete]                                     # перезапуск пода
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets]
+    verbs: [get, list, watch, create, update, patch]
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    verbs: [update, patch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses]
+    verbs: [get, list, watch]
+
+---
+# 5. DevOps домена: полный доступ в своём namespace, включая секреты, но без RBAC
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-ns-devops
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, endpoints, configmaps, secrets,
+                persistentvolumeclaims, events, serviceaccounts]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [pods/exec, pods/portforward, pods/attach]
+    verbs: [create, get]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets, daemonsets, deployments/scale, statefulsets/scale]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, networkpolicies]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch, create, update, patch, delete]
+
+---
+# 6. Только чтение в своём домене (для разработчиков «Умного дома»)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: propdev-ns-reader
+  labels: {app.kubernetes.io/part-of: propdev-rbac}
+rules:
+  - apiGroups: ["", apps, batch, networking.k8s.io, autoscaling]
+    resources: [pods, pods/log, services, endpoints, configmaps, events,
+                deployments, replicasets, statefulsets, jobs, cronjobs,
+                ingresses, horizontalpodautoscalers]
+    verbs: [get, list, watch]
